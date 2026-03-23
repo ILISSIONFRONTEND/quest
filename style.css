@@ -1,0 +1,73 @@
+:root {
+    --pink: #FFB7C5;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.2);
+    --cherry: #ff4d6d;
+}
+
+body, html {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    background: #fffafa; font-family: 'Inter', sans-serif;
+    overflow: hidden; touch-action: none;
+}
+
+#app { height: 100%; position: relative; }
+
+.step {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+.step.active { opacity: 1; pointer-events: all; }
+
+/* Экран 1 */
+#fogCanvas { position: absolute; top: 0; left: 0; z-index: 10; cursor: crosshair; }
+.instruction { font-size: 1.2rem; color: var(--pink); animation: breathe 2s infinite; }
+
+/* Экран 2 (Chat) */
+.chat-container {
+    width: 90%; max-width: 400px; height: 70vh;
+    background: var(--white); border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; padding: 20px;
+}
+#chat-messages { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; animation: slideIn 0.3s forwards; }
+.msg.ai { background: #f0f0f0; align-self: flex-start; }
+.msg.user { background: var(--pink); color: white; align-self: flex-end; }
+.options { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
+.opt-btn { 
+    background: none; border: 1px solid var(--pink); 
+    padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.3s;
+}
+.opt-btn:hover { background: var(--pink); color: white; }
+
+/* Экран 3 (Constellation) */
+.constellation-map { width: 300px; height: 300px; position: relative; }
+.star { 
+    width: 12px; height: 12px; background: var(--pink); 
+    border-radius: 50%; position: absolute; cursor: pointer;
+    box-shadow: 0 0 10px var(--pink); z-index: 5;
+}
+#star-lines { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+
+/* Экран 4 (Rhythm) */
+.rhythm-zone { width: 200px; height: 200px; position: relative; display: flex; align-items: center; justify-content: center; }
+.heart-core { width: 60px; height: 60px; background: var(--cherry); transform: rotate(45deg); box-shadow: 0 0 20px var(--cherry); }
+.heart-core::before, .heart-core::after { content: ''; width: 60px; height: 60px; background: var(--cherry); border-radius: 50%; position: absolute; }
+.heart-core::before { top: -30px; left: 0; }
+.heart-core::after { left: -30px; top: 0; }
+.ring { 
+    position: absolute; border: 2px solid var(--pink); border-radius: 50%; 
+    width: 150px; height: 150px; animation: shrink 2s infinite linear; 
+}
+.score-bar { width: 200px; height: 6px; background: #eee; border-radius: 3px; margin-top: 50px; }
+#progress { height: 100%; width: 0%; background: var(--cherry); transition: 0.3s; }
+
+@keyframes shrink { from { transform: scale(1.5); opacity: 0; } to { transform: scale(0.5); opacity: 1; } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
